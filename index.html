@@ -1,55 +1,1172 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <title>Spotlight Venue</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaFun Water Park | Dive into Fun & Adventure!</title>
+    <meta name="description" content="Experience the best water park with thrilling rides, family attractions, and unbeatable seasonal offers. Book your tickets to AquaFun today!">
+    
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind CSS (CDN for single-file deployment) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        aqua: {
+                            50: '#e0fbfc',
+                            100: '#c2f4f8',
+                            400: '#48cae4',
+                            500: '#00b4d8',
+                            600: '#0096c7',
+                            700: '#0077b6',
+                            900: '#023047',
+                        },
+                        sun: {
+                            400: '#ffb703',
+                            500: '#fb8500',
+                        },
+                        whatsapp: '#25D366'
+                    },
+                    animation: {
+                        'wave': 'wave 8s linear infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        wave: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles & Glassmorphism */
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(0, 119, 182, 0.1);
+        }
+
+        .dark .glass-card {
+            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Water Ripple Effect on Buttons */
+        .ripple-btn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple-anim 0.6s linear;
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+
+        @keyframes ripple-anim {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Hide all pages except active */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        .dark ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #00b4d8; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #0077b6; }
+
+        /* Hide Scrollbar for Reels container */
+        .hide-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none; /* Chrome, Safari and Opera */
+        }
+
+        /* Reel Gradient Overlay */
+        .reel-gradient {
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 40%, rgba(0,0,0,0) 100%);
+        }
+    </style>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-200 transition-colors duration-300 font-sans antialiased overflow-x-hidden">
 
-  <!-- Navbar -->
-  <header>
-    <h2>Spotlight Venue</h2>
-    <nav>
-      <a href="#">Home</a>
-      <a href="#services">Services</a>
-      <a href="#booking">Book Now</a>
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer group" onclick="navigate('home')">
+                    <i class="ph-fill ph-waves text-4xl text-aqua-500 group-hover:animate-float"></i>
+                    <span class="ml-2 text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-aqua-600 to-aqua-400 dark:from-aqua-400 dark:to-aqua-200">AquaFun</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-1 lg:space-x-4 items-center">
+                    <button onclick="navigate('home')" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:text-aqua-500 transition-colors">Home</button>
+                    <button onclick="navigate('rides')" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:text-aqua-500 transition-colors">Rides</button>
+                    <button onclick="navigate('gallery')" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:text-aqua-500 transition-colors">Gallery</button>
+                    <button onclick="navigate('offers')" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:text-sun-500 transition-colors">Offers</button>
+                    
+                    <!-- Dropdown for More -->
+                    <div class="relative group">
+                        <button class="px-3 py-2 rounded-md text-sm font-medium hover:text-aqua-500 transition-colors flex items-center">
+                            More <i class="ph ph-caret-down ml-1"></i>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-48 glass-card rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top-right scale-95 group-hover:scale-100">
+                            <div class="py-1">
+                                <button onclick="navigate('about')" class="block w-full text-left px-4 py-2 text-sm hover:bg-aqua-50 dark:hover:bg-slate-800">About Us</button>
+                                <button onclick="navigate('safety')" class="block w-full text-left px-4 py-2 text-sm hover:bg-aqua-50 dark:hover:bg-slate-800">Safety & Rules</button>
+                                <button onclick="navigate('faq')" class="block w-full text-left px-4 py-2 text-sm hover:bg-aqua-50 dark:hover:bg-slate-800">FAQ</button>
+                                <button onclick="navigate('contact')" class="block w-full text-left px-4 py-2 text-sm hover:bg-aqua-50 dark:hover:bg-slate-800">Contact & Map</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Theme Toggle -->
+                    <button id="theme-toggle" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors" aria-label="Toggle Dark Mode">
+                        <i class="ph ph-moon text-xl dark:hidden"></i>
+                        <i class="ph ph-sun text-xl hidden dark:block text-sun-400"></i>
+                    </button>
+
+                    <!-- CTA -->
+                    <button onclick="navigate('book')" class="ripple-btn ml-4 px-6 py-2.5 rounded-full bg-gradient-to-r from-sun-400 to-sun-500 text-white font-bold shadow-lg hover:shadow-sun-500/50 transform hover:-translate-y-0.5 transition-all">
+                        Book Tickets
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center space-x-4">
+                    <button id="theme-toggle-mobile" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800" aria-label="Toggle Dark Mode">
+                        <i class="ph ph-moon text-xl dark:hidden"></i>
+                        <i class="ph ph-sun text-xl hidden dark:block text-sun-400"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="text-2xl focus:outline-none">
+                        <i class="ph ph-list"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="md:hidden hidden glass border-t border-slate-200 dark:border-slate-700 absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-1 shadow-xl">
+                <button onclick="navigate('home')" class="block w-full text-left px-3 py-3 rounded-md font-medium hover:bg-aqua-50 dark:hover:bg-slate-800">Home</button>
+                <button onclick="navigate('rides')" class="block w-full text-left px-3 py-3 rounded-md font-medium hover:bg-aqua-50 dark:hover:bg-slate-800">Rides & Attractions</button>
+                <button onclick="navigate('gallery')" class="block w-full text-left px-3 py-3 rounded-md font-medium hover:bg-aqua-50 dark:hover:bg-slate-800">Gallery</button>
+                <button onclick="navigate('offers')" class="block w-full text-left px-3 py-3 rounded-md font-medium hover:bg-aqua-50 dark:hover:bg-slate-800">Offers & Events</button>
+                <button onclick="navigate('about')" class="block w-full text-left px-3 py-3 rounded-md font-medium hover:bg-aqua-50 dark:hover:bg-slate-800">About Us</button>
+                <button onclick="navigate('safety')" class="block w-full text-left px-3 py-3 rounded-md font-medium hover:bg-aqua-50 dark:hover:bg-slate-800">Safety Rules</button>
+                <button onclick="navigate('contact')" class="block w-full text-left px-3 py-3 rounded-md font-medium hover:bg-aqua-50 dark:hover:bg-slate-800">Contact & Map</button>
+                <button onclick="navigate('book')" class="mt-4 w-full ripple-btn px-6 py-3 rounded-full bg-sun-500 text-white font-bold shadow-lg flex justify-center items-center gap-2">
+                    Book via WhatsApp <i class="ph-fill ph-whatsapp-logo text-xl"></i>
+                </button>
+            </div>
+        </div>
     </nav>
-  </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <h1>Your Private Theatre Experience 🎥</h1>
-    <p>Celebrate birthdays, dates & special moments</p>
-    <button onclick="scrollToBooking()">Book Now</button>
-  </section>
+    <!-- Main Content Container -->
+    <main id="main-content" class="min-h-screen pt-20">
 
-  <!-- Services -->
-  <section id="services">
-    <h2>Our Services</h2>
-    <div class="cards">
-      <div class="card">🎂 Birthday Setup</div>
-      <div class="card">💑 Romantic Date</div>
-      <div class="card">🎬 Private Movie</div>
+        <!-- ================= PAGE: HOME ================= -->
+        <section id="home" class="page-section active">
+            <!-- Hero Section -->
+            <div class="relative w-full h-[90vh] flex items-center justify-center overflow-hidden">
+                <!-- Background Image & Overlay -->
+                <div class="absolute inset-0 z-0">
+                    <img src="pic1.webp" alt="Water Park Slides" class="w-full h-full object-cover" />
+                    <div class="absolute inset-0 bg-gradient-to-b from-slate-900/60 via-slate-900/40 to-slate-900/80"></div>
+                </div>
+
+                <!-- Hero Content -->
+                <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+                    <span class="inline-block py-1 px-3 rounded-full bg-aqua-500/20 border border-aqua-400 text-aqua-100 backdrop-blur-sm text-sm font-semibold mb-6 animate-float">
+                        🌊 Voted #1 Family Destination 2026
+                    </span>
+                    <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight drop-shadow-lg">
+                        Dive into <span class="text-transparent bg-clip-text bg-gradient-to-r from-sun-400 to-yellow-200">Fun & Adventure!</span>
+                    </h1>
+                    <p class="text-lg md:text-2xl text-slate-200 mb-10 max-w-2xl mx-auto drop-shadow-md">
+                        Experience the ultimate thrill with over 30+ world-class water slides, massive wave pools, and relaxing cabanas.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-4">
+                        <button onclick="navigate('book')" class="ripple-btn px-8 py-4 rounded-full bg-whatsapp text-white font-bold text-lg shadow-xl hover:bg-green-500 transform hover:-translate-y-1 transition-all flex items-center justify-center gap-2">
+                            <i class="ph-fill ph-whatsapp-logo text-2xl"></i> Book Tickets Now
+                        </button>
+                        <a href="https://maps.app.goo.gl/gxXEf38TqA4smnu87" target="_blank" class="ripple-btn px-8 py-4 rounded-full glass text-white font-bold text-lg hover:bg-white/20 transition-all border-2 border-white/50 flex items-center justify-center gap-2">
+                            <i class="ph-fill ph-map-pin text-xl"></i> Get Directions
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Animated Wave Bottom Divider -->
+                <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none z-20 transform translate-y-1">
+                    <svg class="relative block w-[200%] h-[100px] md:h-[150px] animate-wave" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                        <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V120H0Z" class="fill-slate-50 dark:fill-slate-900"></path>
+                        <!-- Duplicated for seamless loop -->
+                        <path d="M1200,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C1638.64,32.43,1712.34,53.67,1783,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C2189.49,25,2313-14.29,2400,52.47V120H1200Z" class="fill-slate-50 dark:fill-slate-900"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Quick Stats/Features -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 -mt-10 relative z-30">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="glass-card rounded-2xl p-8 text-center reveal">
+                        <div class="w-16 h-16 mx-auto bg-aqua-100 dark:bg-aqua-900/50 rounded-full flex items-center justify-center mb-4">
+                            <i class="ph-fill ph-waves text-3xl text-aqua-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">30+ Thrilling Rides</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm">From extreme drop slides to relaxing lazy rivers, we have it all.</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-8 text-center reveal" style="transition-delay: 100ms;">
+                        <div class="w-16 h-16 mx-auto bg-sun-100 dark:bg-sun-900/50 rounded-full flex items-center justify-center mb-4">
+                            <i class="ph-fill ph-shield-check text-3xl text-sun-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">100% Safety Record</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm">Certified lifeguards and state-of-the-art hygiene systems.</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-8 text-center reveal" style="transition-delay: 200ms;">
+                        <div class="w-16 h-16 mx-auto bg-green-100 dark:bg-green-900/50 rounded-full flex items-center justify-center mb-4">
+                            <i class="ph-fill ph-ticket text-3xl text-green-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Instant Booking</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm">Fast and easy booking via WhatsApp. Skip the ticket lines!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= VIRAL REELS SECTION ================= -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 bg-slate-900 rounded-[3rem] my-12 text-white overflow-hidden shadow-2xl reveal">
+                <div class="flex justify-between items-end mb-8 px-4 md:px-8">
+                    <div>
+                        <h2 class="text-3xl md:text-5xl font-bold mb-2 flex items-center gap-3">
+                            Trending Now <i class="ph-fill ph-fire text-sun-500"></i>
+                        </h2>
+                        <p class="text-slate-400">See what everyone's talking about!</p>
+                    </div>
+                    <button class="hidden md:flex text-aqua-400 hover:text-aqua-300 font-bold items-center gap-1">
+                        View More <i class="ph-bold ph-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Reels Horizontal Scroll Container -->
+                <div class="flex overflow-x-auto gap-6 pb-8 snap-x snap-mandatory hide-scrollbar px-4 md:px-8">
+                    
+                    <!-- Reel Card 1 -->
+                    <div class="min-w-[260px] md:min-w-[300px] h-[480px] md:h-[520px] bg-black rounded-3xl relative overflow-hidden snap-center group cursor-pointer shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1519999482648-25049ddd37b1?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700">
+                        <!-- Play Icon Overlay -->
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-10">
+                            <div class="w-16 h-16 bg-white/30 backdrop-blur-md rounded-full flex items-center justify-center text-white">
+                                <i class="ph-fill ph-play text-3xl ml-1"></i>
+                            </div>
+                        </div>
+                        <!-- Reel UI Overlay -->
+                        <div class="absolute inset-0 reel-gradient z-0 pointer-events-none"></div>
+                        <div class="absolute bottom-0 left-0 w-full p-5 text-white z-20">
+                            <div class="flex items-center gap-2 mb-2">
+                                <div class="w-8 h-8 rounded-full bg-aqua-500 flex items-center justify-center font-bold text-xs">AF</div>
+                                <span class="font-bold text-sm">@aquafun_park</span>
+                                <button class="ml-2 text-xs border border-white/50 px-2 py-0.5 rounded-full hover:bg-white hover:text-black transition-colors">Follow</button>
+                            </div>
+                            <p class="text-sm font-medium leading-snug mb-2">The Drop was insane! 😱 Have you tried the Kamikaze yet? #aquafun #waterpark</p>
+                            <div class="flex items-center gap-1 text-xs text-slate-300">
+                                <i class="ph-fill ph-music-notes"></i> <span>Trending Audio - Summer Mix</span>
+                            </div>
+                        </div>
+                        <!-- Side Action Buttons -->
+                        <div class="absolute bottom-20 right-4 flex flex-col gap-4 z-20 items-center">
+                            <div class="flex flex-col items-center gap-1 group/btn">
+                                <i class="ph-fill ph-heart text-3xl group-hover/btn:text-red-500 transition-colors drop-shadow-md"></i>
+                                <span class="text-xs font-bold">12.4K</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-1">
+                                <i class="ph-fill ph-chat-circle text-3xl drop-shadow-md"></i>
+                                <span class="text-xs font-bold">842</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-1">
+                                <i class="ph-bold ph-share-fat text-3xl drop-shadow-md"></i>
+                                <span class="text-xs font-bold">Share</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reel Card 2 -->
+                    <div class="min-w-[260px] md:min-w-[300px] h-[480px] md:h-[520px] bg-black rounded-3xl relative overflow-hidden snap-center group cursor-pointer shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1549405232-a5676db2e9d2?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-10">
+                            <div class="w-16 h-16 bg-white/30 backdrop-blur-md rounded-full flex items-center justify-center text-white">
+                                <i class="ph-fill ph-play text-3xl ml-1"></i>
+                            </div>
+                        </div>
+                        <div class="absolute inset-0 reel-gradient z-0 pointer-events-none"></div>
+                        <div class="absolute bottom-0 left-0 w-full p-5 text-white z-20">
+                            <div class="flex items-center gap-2 mb-2">
+                                <div class="w-8 h-8 rounded-full bg-sun-500 flex items-center justify-center font-bold text-xs">JD</div>
+                                <span class="font-bold text-sm">@johndoes_travel</span>
+                            </div>
+                            <p class="text-sm font-medium leading-snug mb-2">Chilling in the Lazy River 🌊🍹 Best weekend getaway! #relax</p>
+                            <div class="flex items-center gap-1 text-xs text-slate-300">
+                                <i class="ph-fill ph-music-notes"></i> <span>Original Audio</span>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-20 right-4 flex flex-col gap-4 z-20 items-center">
+                            <div class="flex flex-col items-center gap-1 group/btn">
+                                <i class="ph-fill ph-heart text-3xl group-hover/btn:text-red-500 transition-colors drop-shadow-md text-red-500"></i>
+                                <span class="text-xs font-bold">8.1K</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-1">
+                                <i class="ph-fill ph-chat-circle text-3xl drop-shadow-md"></i>
+                                <span class="text-xs font-bold">210</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-1">
+                                <i class="ph-bold ph-share-fat text-3xl drop-shadow-md"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reel Card 3 -->
+                    <div class="min-w-[260px] md:min-w-[300px] h-[480px] md:h-[520px] bg-black rounded-3xl relative overflow-hidden snap-center group cursor-pointer shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1563806950785-3bc4727fdd46?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700" style="object-position: center;">
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-10">
+                            <div class="w-16 h-16 bg-white/30 backdrop-blur-md rounded-full flex items-center justify-center text-white">
+                                <i class="ph-fill ph-play text-3xl ml-1"></i>
+                            </div>
+                        </div>
+                        <div class="absolute inset-0 reel-gradient z-0 pointer-events-none"></div>
+                        <div class="absolute bottom-0 left-0 w-full p-5 text-white z-20">
+                            <div class="flex items-center gap-2 mb-2">
+                                <div class="w-8 h-8 rounded-full bg-purple-500 flex items-center justify-center font-bold text-xs">AF</div>
+                                <span class="font-bold text-sm">@aquafun_park</span>
+                            </div>
+                            <p class="text-sm font-medium leading-snug mb-2">When the Mega Wave hits! 🌊 Are you ready? #wavepool</p>
+                            <div class="flex items-center gap-1 text-xs text-slate-300">
+                                <i class="ph-fill ph-music-notes"></i> <span>AquaFun Theme</span>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-20 right-4 flex flex-col gap-4 z-20 items-center">
+                            <div class="flex flex-col items-center gap-1 group/btn">
+                                <i class="ph-fill ph-heart text-3xl group-hover/btn:text-red-500 transition-colors drop-shadow-md"></i>
+                                <span class="text-xs font-bold">22K</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-1">
+                                <i class="ph-fill ph-chat-circle text-3xl drop-shadow-md"></i>
+                                <span class="text-xs font-bold">1.2K</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-1">
+                                <i class="ph-bold ph-share-fat text-3xl drop-shadow-md"></i>
+                            </div>
+                        </div>
+                    </div>
+                     <!-- Reel Card 4 -->
+                     <div class="min-w-[260px] md:min-w-[300px] h-[480px] md:h-[520px] bg-black rounded-3xl relative overflow-hidden snap-center group cursor-pointer shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1582236111303-1250f2495b6c?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-10">
+                            <div class="w-16 h-16 bg-white/30 backdrop-blur-md rounded-full flex items-center justify-center text-white">
+                                <i class="ph-fill ph-play text-3xl ml-1"></i>
+                            </div>
+                        </div>
+                        <div class="absolute inset-0 reel-gradient z-0 pointer-events-none"></div>
+                        <div class="absolute bottom-0 left-0 w-full p-5 text-white z-20">
+                            <div class="flex items-center gap-2 mb-2">
+                                <div class="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center font-bold text-xs">SM</div>
+                                <span class="font-bold text-sm">@sarah_vlogs</span>
+                            </div>
+                            <p class="text-sm font-medium leading-snug mb-2">POV: You're going down the Aqua Tornado! 🌪️💦</p>
+                            <div class="flex items-center gap-1 text-xs text-slate-300">
+                                <i class="ph-fill ph-music-notes"></i> <span>Original Audio</span>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-20 right-4 flex flex-col gap-4 z-20 items-center">
+                            <div class="flex flex-col items-center gap-1 group/btn">
+                                <i class="ph-fill ph-heart text-3xl group-hover/btn:text-red-500 transition-colors drop-shadow-md"></i>
+                                <span class="text-xs font-bold">45K</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-1">
+                                <i class="ph-fill ph-chat-circle text-3xl drop-shadow-md"></i>
+                                <span class="text-xs font-bold">3.4K</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-1">
+                                <i class="ph-bold ph-share-fat text-3xl drop-shadow-md"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Rides Highlight -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="text-center mb-12 reveal">
+                    <h2 class="text-3xl md:text-5xl font-bold mb-4">Featured <span class="text-aqua-500">Attractions</span></h2>
+                    <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">Discover the most popular rides that keep our guests coming back for more!</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Ride 1 -->
+                    <div class="group rounded-3xl overflow-hidden glass-card cursor-pointer reveal">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="IMAGE4.jpg" alt="The Tornado" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute top-4 right-4 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">Thrill</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold mb-2 group-hover:text-aqua-500 transition-colors">The Aqua Tornado</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm mb-4">A massive funnel slide that drops you 50 feet down before swirling you into the pool.</p>
+                            <div class="flex justify-between items-center text-sm font-medium">
+                                <span class="text-aqua-600 dark:text-aqua-400"><i class="ph ph-arrows-out-line-vertical mr-1"></i>Min 48"</span>
+                                <button onclick="navigate('rides')" class="text-sun-500 hover:text-sun-600">View Details <i class="ph ph-arrow-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Ride 2 -->
+                    <div class="group rounded-3xl overflow-hidden glass-card cursor-pointer reveal" style="transition-delay: 100ms;">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="pic2.jpg" alt="Lazy River" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute top-4 right-4 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full">Family</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold mb-2 group-hover:text-aqua-500 transition-colors">Tropical Lazy River</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm mb-4">Grab a tube and float along our mile-long river passing through waterfalls and caves.</p>
+                            <div class="flex justify-between items-center text-sm font-medium">
+                                <span class="text-aqua-600 dark:text-aqua-400"><i class="ph ph-arrows-out-line-vertical mr-1"></i>Any Height</span>
+                                <button onclick="navigate('rides')" class="text-sun-500 hover:text-sun-600">View Details <i class="ph ph-arrow-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Ride 3 -->
+                    <div class="group rounded-3xl overflow-hidden glass-card cursor-pointer reveal" style="transition-delay: 200ms;">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="pic3.jpeg" alt="Kids Bay" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute top-4 right-4 bg-aqua-500 text-white text-xs font-bold px-3 py-1 rounded-full">Kids</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold mb-2 group-hover:text-aqua-500 transition-colors">Splash Bay Island</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm mb-4">A massive interactive play structure with mini-slides and a giant tipping bucket.</p>
+                            <div class="flex justify-between items-center text-sm font-medium">
+                                <span class="text-aqua-600 dark:text-aqua-400"><i class="ph ph-arrows-out-line-vertical mr-1"></i>Max 54"</span>
+                                <button onclick="navigate('rides')" class="text-sun-500 hover:text-sun-600">View Details <i class="ph ph-arrow-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-10">
+                    <button onclick="navigate('rides')" class="px-6 py-3 rounded-full border-2 border-aqua-500 text-aqua-600 dark:text-aqua-400 font-bold hover:bg-aqua-500 hover:text-white transition-colors">
+                        See All 30+ Rides
+                    </button>
+                </div>
+            </div>
+
+            <!-- Testimonials -->
+            <div class="bg-aqua-50 dark:bg-slate-800/50 py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 reveal">What Our Guests Say</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="glass-card p-8 rounded-2xl relative reveal">
+                            <i class="ph-fill ph-quotes text-4xl text-aqua-200 dark:text-slate-700 absolute top-4 right-4"></i>
+                            <div class="flex text-sun-400 mb-4">
+                                <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-300 italic mb-6">"Absolutely amazing! The kids loved Splash Bay, and the Tornado slide was insane. The park was very clean and staff were friendly."</p>
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full bg-aqua-500 text-white flex items-center justify-center font-bold">SM</div>
+                                <div class="ml-3">
+                                    <h4 class="font-bold text-sm">Sarah Mitchell</h4>
+                                    <span class="text-xs text-slate-500">Family of 4</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="glass-card p-8 rounded-2xl relative reveal" style="transition-delay: 100ms;">
+                            <i class="ph-fill ph-quotes text-4xl text-aqua-200 dark:text-slate-700 absolute top-4 right-4"></i>
+                            <div class="flex text-sun-400 mb-4">
+                                <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-300 italic mb-6">"Best water park we've visited. The WhatsApp booking was super smooth, and we skipped the queue. Highly recommend for weekends!"</p>
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full bg-sun-500 text-white flex items-center justify-center font-bold">JD</div>
+                                <div class="ml-3">
+                                    <h4 class="font-bold text-sm">James Davis</h4>
+                                    <span class="text-xs text-slate-500">Local Tourist</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="glass-card p-8 rounded-2xl relative reveal" style="transition-delay: 200ms;">
+                            <i class="ph-fill ph-quotes text-4xl text-aqua-200 dark:text-slate-700 absolute top-4 right-4"></i>
+                            <div class="flex text-sun-400 mb-4">
+                                <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph ph-star"></i>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-300 italic mb-6">"Great thrill rides! Food lines were a bit long during peak hours, but overall an fantastic experience. Will definitely be coming back."</p>
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full bg-purple-500 text-white flex items-center justify-center font-bold">EK</div>
+                                <div class="ml-3">
+                                    <h4 class="font-bold text-sm">Emma & Karl</h4>
+                                    <span class="text-xs text-slate-500">Couple</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE: ABOUT US ================= -->
+        <section id="about" class="page-section">
+            <div class="bg-aqua-600 text-white py-20 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Our Story</h1>
+                <p class="text-aqua-100 max-w-2xl mx-auto">Creating waves of happiness since 2010.</p>
+            </div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <!-- Keep existing about content -->
+                <div class="flex flex-col md:flex-row gap-12 items-center mb-20 reveal">
+                    <div class="md:w-1/2">
+                        <img src="pic1.webp" alt="Park Aerial View" class="rounded-3xl shadow-2xl">
+                    </div>
+                    <div class="md:w-1/2">
+                        <h2 class="text-3xl font-bold mb-6 text-aqua-600 dark:text-aqua-400">Welcome to AquaFun!</h2>
+                        <p class="text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
+                            Founded in 2010, AquaFun Water Park started with a simple mission: to provide a safe, exhilarating, and unforgettable aquatic adventure for families and thrill-seekers alike. Spread across 50 acres of lush landscapes, we have grown into the premier destination for summer fun.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE: RIDES & ATTRACTIONS ================= -->
+        <section id="rides" class="page-section">
+            <div class="bg-gradient-to-r from-aqua-600 to-blue-700 py-16 text-center text-white">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Rides & Attractions</h1>
+                <p class="text-aqua-100 max-w-2xl mx-auto">Filter and find the perfect ride for you.</p>
+            </div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="flex flex-wrap justify-center gap-4 mb-12 reveal">
+                    <button class="ride-filter active px-6 py-2 rounded-full glass-card font-bold border-2 border-aqua-500 text-aqua-600 dark:text-aqua-400" data-filter="all">All Rides</button>
+                    <button class="ride-filter px-6 py-2 rounded-full glass-card font-bold hover:border-red-500 hover:text-red-500 transition-colors" data-filter="thrill">Thrill</button>
+                    <button class="ride-filter px-6 py-2 rounded-full glass-card font-bold hover:border-green-500 hover:text-green-500 transition-colors" data-filter="family">Family</button>
+                    <button class="ride-filter px-6 py-2 rounded-full glass-card font-bold hover:border-purple-500 hover:text-purple-500 transition-colors" data-filter="kids">Kids</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="rides-container"></div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE: TICKET BOOKING ================= -->
+        <section id="book" class="page-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="text-center mb-12 reveal">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4 text-aqua-600 dark:text-aqua-400">Book via WhatsApp</h1>
+                    <p class="text-slate-600 dark:text-slate-400">Fill your details below to generate a fast booking message.</p>
+                </div>
+
+                <div class="flex flex-col lg:flex-row gap-8">
+                    <!-- Pricing Info -->
+                    <div class="lg:w-1/3 space-y-6 reveal">
+                        <div class="glass-card p-6 rounded-2xl border-t-4 border-aqua-500">
+                            <h3 class="text-2xl font-bold mb-2">General Admission</h3>
+                            <div class="text-4xl font-extrabold text-aqua-600 dark:text-aqua-400 mb-4">300 <span class="text-sm font-normal text-slate-500">/ adult</span></div>
+                            <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400 mb-6">
+                                <li><i class="ph-fill ph-check-circle text-green-500 mr-2"></i> Access to all 30+ rides</li>
+                                <li><i class="ph-fill ph-check-circle text-green-500 mr-2"></i> Free tube rentals</li>
+                            </ul>
+                        </div>
+                        <div class="glass-card p-6 rounded-2xl border-t-4 border-sun-500">
+                            <h3 class="text-2xl font-bold mb-2">Child Ticket</h3>
+                            <div class="text-4xl font-extrabold text-sun-500 mb-4">200 <span class="text-sm font-normal text-slate-500">/ under 48"</span></div>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">Children under 3 get in FREE!</p>
+                        </div>
+                    </div>
+
+                    <!-- Booking Form -->
+                    <div class="lg:w-2/3 glass-card p-8 rounded-3xl reveal" style="transition-delay: 100ms;">
+                        <form id="booking-form" onsubmit="handleBooking(event)">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Select Date</label>
+                                    <input type="date" id="visit-date" required class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-whatsapp focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Full Name</label>
+                                    <input type="text" id="visitor-name" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-whatsapp focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Email Address</label>
+                                    <input type="email" id="visitor-email" required placeholder="john@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-whatsapp focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">WhatsApp Number</label>
+                                    <input type="tel" id="visitor-phone" required placeholder="(555) 123-4567" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-whatsapp focus:outline-none">
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-50 dark:bg-slate-800/50 p-6 rounded-2xl mb-8 border border-slate-200 dark:border-slate-700">
+                                <h4 class="font-bold mb-4">Select Tickets</h4>
+                                <div class="flex items-center justify-between mb-4">
+                                    <div>
+                                        <p class="font-semibold">Adult</p>
+                                        <p class="text-xs text-slate-500">300.00</p>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <button type="button" onclick="updateTickets('adult', -1)" class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center hover:bg-whatsapp hover:text-white transition-colors">-</button>
+                                        <span id="adult-count" class="font-bold w-4 text-center">1</span>
+                                        <button type="button" onclick="updateTickets('adult', 1)" class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center hover:bg-whatsapp hover:text-white transition-colors">+</button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="font-semibold">Child (Under 10 YEAR")</p>
+                                        <p class="text-xs text-slate-500">200.00</p>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <button type="button" onclick="updateTickets('child', -1)" class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center hover:bg-whatsapp hover:text-white transition-colors">-</button>
+                                        <span id="child-count" class="font-bold w-4 text-center">0</span>
+                                        <button type="button" onclick="updateTickets('child', 1)" class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center hover:bg-whatsapp hover:text-white transition-colors">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between border-t border-slate-200 dark:border-slate-700 pt-6 mb-8">
+                                <span class="text-xl font-medium">Total Amount:</span>
+                                <span class="text-3xl font-extrabold text-whatsapp" id="total-price">300.00</span>
+                            </div>
+
+                            <button type="submit" class="w-full ripple-btn py-4 rounded-xl bg-[#25D366] hover:bg-[#1da851] text-white font-bold text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all flex justify-center items-center gap-3">
+                                Confirm on WhatsApp <i class="ph-fill ph-whatsapp-logo text-2xl"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE: GALLERY ================= -->
+        <section id="gallery" class="page-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="text-center mb-12 reveal">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4 text-aqua-600 dark:text-aqua-400">Capture the Fun</h1>
+                    <p class="text-slate-600 dark:text-slate-400">Moments of joy from our happy visitors.</p>
+                </div>
+                <!-- Gallery items -->
+                <div class="columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4 reveal">
+                    <div class="break-inside-avoid relative group rounded-2xl overflow-hidden cursor-pointer">
+                        <img src="pic2.jpg" class="w-full rounded-2xl group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="break-inside-avoid relative group rounded-2xl overflow-hidden cursor-pointer">
+                        <img src="pic3.jpeg" class="w-full rounded-2xl group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="break-inside-avoid relative group rounded-2xl overflow-hidden cursor-pointer">
+                        <img src="IMAGE4.jpg" class="w-full rounded-2xl group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE: OFFERS & EVENTS ================= -->
+        <section id="offers" class="page-section">
+            <div class="bg-sun-500 py-16 text-center text-white mb-10">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4 drop-shadow-md">Special Offers & Events</h1>
+                <p class="max-w-2xl mx-auto font-medium">Maximize your fun and minimize your spend!</p>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mb-20">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Offer 1 -->
+                    <div class="glass-card flex flex-col sm:flex-row rounded-3xl overflow-hidden shadow-xl reveal">
+                        <div class="sm:w-2/5 bg-aqua-500 text-white p-6 flex flex-col justify-center items-center text-center">
+                            <i class="ph ph-users-three text-6xl mb-2"></i>
+                            <h3 class="text-2xl font-bold">Family Pack</h3>
+                            <span class="text-4xl font-extrabold mt-2">850</span>
+                        </div>
+                        <div class="p-6 sm:w-3/5 flex flex-col justify-center">
+                            <h4 class="text-xl font-bold mb-2">2 Adults + 2 Kids</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Save 150 when you buy the family bundle. Includes free locker rental for the day.</p>
+                            <button onclick="navigate('book')" class="text-sm bg-sun-500 hover:bg-sun-600 text-white font-bold py-2 px-4 rounded-full w-max transition-colors">Claim Offer</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE: SAFETY & RULES ================= -->
+        <section id="safety" class="page-section">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 reveal">
+                <div class="text-center mb-12">
+                    <i class="ph-fill ph-lifebuoy text-6xl text-red-500 mb-4"></i>
+                    <h1 class="text-4xl font-bold mb-4">Park Safety & Rules</h1>
+                    <p class="text-slate-600 dark:text-slate-400">Your safety is our priority. Please review our guidelines before visiting.</p>
+                </div>
+                <!-- Do's -->
+                <div class="glass-card rounded-3xl p-8 mb-8">
+                    <h3 class="text-xl font-bold mb-4 flex items-center text-green-600 dark:text-green-400"><i class="ph-fill ph-check-circle mr-2 text-2xl"></i> Do's</h3>
+                    <ul class="space-y-3 text-sm md:text-base">
+                        <li class="flex items-start"><i class="ph ph-caret-right text-aqua-500 mt-1 mr-2"></i> Wear proper synthetic swimwear (Nylon/Spandex).</li>
+                        <li class="flex items-start"><i class="ph ph-caret-right text-aqua-500 mt-1 mr-2"></i> Supervise children at all times. Non-swimmers must wear life jackets.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE: FAQ ================= -->
+        <section id="faq" class="page-section">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 reveal">
+                <div class="text-center mb-12">
+                    <h1 class="text-4xl font-bold mb-4 text-aqua-600 dark:text-aqua-400">Frequently Asked Questions</h1>
+                    <p class="text-slate-600 dark:text-slate-400">Got questions? We've got answers.</p>
+                </div>
+                <div class="space-y-4" id="faq-container"></div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE: CONTACT & MAP ================= -->
+        <section id="contact" class="page-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="text-center mb-12 reveal">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4 text-aqua-600 dark:text-aqua-400">Get in Touch</h1>
+                    <p class="text-slate-600 dark:text-slate-400">We're here to help make your visit perfect.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <!-- Contact Form -->
+                    <div class="glass-card p-8 rounded-3xl reveal">
+                        <h3 class="text-2xl font-bold mb-6">Send us a Message</h3>
+                       <form id="contact-form" onsubmit="sendWhatsAppMessage(event)">
+    <div class="mb-4">
+        <label class="block text-sm font-medium mb-2">Name</label>
+        <input type="text" id="contact-name" required placeholder="Enter your name" 
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white/50 dark:bg-slate-800/50 focus:ring-2 focus:ring-aqua-500 focus:outline-none">
     </div>
-  </section>
+    <div class="mb-6">
+        <label class="block text-sm font-medium mb-2">Message</label>
+        <textarea id="contact-message" rows="4" required placeholder="Type your message here..." 
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white/50 dark:bg-slate-800/50 focus:ring-2 focus:ring-aqua-500 focus:outline-none"></textarea>
+    </div>
+    <button type="submit" class="ripple-btn px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#128C7E] text-white font-bold transition-colors w-full flex justify-center items-center gap-2">
+        Send to WhatsApp <i class="ph-fill ph-whatsapp-logo text-xl"></i>
+    </button>
+</form>
+                    </div>
 
-  <!-- Booking -->
-  <section id="booking">
-    <h2>Book Your Slot</h2>
-    <form id="bookingForm">
-      <input type="text" placeholder="Your Name" required>
-      <input type="date" required>
-      <input type="time" required>
-      <button type="submit">Confirm Booking</button>
-    </form>
-  </section>
+                    <!-- Info & Map -->
+                    <div class="space-y-8 reveal" style="transition-delay: 100ms;">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="glass-card p-6 rounded-2xl flex items-start">
+                                <div class="bg-aqua-100 dark:bg-aqua-900/50 p-3 rounded-full mr-4 text-aqua-600 dark:text-aqua-400">
+                                    <i class="ph-fill ph-map-pin text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Location</h4>
+                                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">AquaFun Water Park<br>Click map below to navigate.</p>
+                                </div>
+                            </div>
+                            <div class="glass-card p-6 rounded-2xl flex items-start">
+                                <div class="bg-aqua-100 dark:bg-aqua-900/50 p-3 rounded-full mr-4 text-aqua-600 dark:text-aqua-400">
+                                    <i class="ph-fill ph-phone text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Contact</h4>
+                                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">1-800-AQUAFUN<br>hello@aquafun.com</p>
+                                </div>
+                            </div>
+                        </div>
 
-  <!-- Footer -->
-  <footer>
-    <p>© 2026 Spotlight Venue</p>
-  </footer>
+                        <!-- Real Map Integration -->
+                        <div class="w-full rounded-3xl overflow-hidden glass-card border border-slate-200 dark:border-slate-700 relative shadow-lg">
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1m3!1d113550.0573934399!2d77.92540510522194!3d27.176274482025118!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39740d857c2f41d9%3A0x784aef38a9523b42!2sAgra%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1714041000000!5m2!1sen!2sin" 
+                                width="100%" 
+                                height="300" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade"
+                                class="w-full h-64 md:h-80 object-cover">
+                            </iframe>
+                            
+                            <!-- Overlay Button to Open User's Specific Link -->
+                            <div class="absolute bottom-4 left-0 right-0 flex justify-center pointer-events-none">
+                                <a href="https://maps.app.goo.gl/gxXEf38TqA4smnu87" target="_blank" class="pointer-events-auto bg-slate-900/90 backdrop-blur text-white px-6 py-3 rounded-full font-bold shadow-2xl hover:bg-slate-800 flex items-center gap-2 transform hover:scale-105 transition-all border border-slate-700">
+                                    <i class="ph-fill ph-navigation-arrow text-aqua-400 text-xl"></i> Open in Maps
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-  <script src="script.js"></script>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 pt-16 pb-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center group mb-4">
+                        <i class="ph-fill ph-waves text-3xl text-aqua-500"></i>
+                        <span class="ml-2 text-xl font-bold text-white">AquaFun</span>
+                    </div>
+                    <p class="text-sm text-slate-400 mb-6">The ultimate family destination for summer fun. Make waves, create memories.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-aqua-500 hover:text-white transition-colors"><i class="ph-fill ph-facebook-logo"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-aqua-500 hover:text-white transition-colors"><i class="ph-fill ph-instagram-logo"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-aqua-500 hover:text-white transition-colors"><i class="ph-fill ph-twitter-logo"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><button onclick="navigate('home')" class="hover:text-aqua-400 transition-colors">Home</button></li>
+                        <li><button onclick="navigate('rides')" class="hover:text-aqua-400 transition-colors">Rides & Attractions</button></li>
+                        <li><button onclick="navigate('book')" class="hover:text-aqua-400 transition-colors">Book via WhatsApp</button></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">Information</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><button onclick="navigate('about')" class="hover:text-aqua-400 transition-colors">About Us</button></li>
+                        <li><button onclick="navigate('safety')" class="hover:text-aqua-400 transition-colors">Safety Rules</button></li>
+                        <li><button onclick="navigate('contact')" class="hover:text-aqua-400 transition-colors">Contact & Map</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">Navigate</h4>
+                    <p class="text-sm text-slate-400 mb-4">Find us easily using Google Maps!</p>
+                    <a href="https://maps.app.goo.gl/gxXEf38TqA4smnu87" target="_blank" class="bg-aqua-500 hover:bg-aqua-600 px-6 py-2.5 rounded-lg text-white transition-colors font-bold flex items-center gap-2 w-max shadow-lg shadow-aqua-500/20">
+                        <i class="ph-fill ph-map-pin"></i> Get Directions
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500">
+                <p>&copy; 2026 AquaFun Water Park. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- Configuration ---
+        // ⚠️ IMPORTANT: Change this to your actual park's WhatsApp number (Include Country code, No '+' or spaces)
+        // For Example, for India (+91) use "919876543210"
+        const PARK_WHATSAPP_NUMBER = "919876543210"; 
+
+        // --- Data ---
+        const ridesData = [
+            { id: 1, name: "The Aqua Tornado", category: "thrill", height: "Min 48\"", img: "https://images.unsplash.com/photo-1582236111303-1250f2495b6c?q=80&w=800", desc: "A massive funnel slide that drops you 50 feet." },
+            { id: 2, name: "Tropical Lazy River", category: "family", height: "Any", img: "https://images.unsplash.com/photo-1549405232-a5676db2e9d2?q=80&w=800", desc: "Float along our mile-long river passing waterfalls." },
+            { id: 3, name: "Splash Bay Island", category: "kids", height: "Max 54\"", img: "https://images.unsplash.com/photo-1578330756754-0eb786a3d6ba?q=80&w=800", desc: "Interactive play structure with a tipping bucket." },
+            { id: 4, name: "Kamikaze Drop", category: "thrill", height: "Min 48\"", img: "https://images.unsplash.com/photo-1621275470123-5e921e54e4eb?q=80&w=800", desc: "Near-vertical freefall slide for extreme adrenaline." },
+            { id: 5, name: "Wave Pool Mega", category: "family", height: "Any", img: "https://images.unsplash.com/photo-1563806950785-3bc4727fdd46?q=80&w=800", desc: "Catch a wave in our massive 500,000-gallon pool." },
+            { id: 6, name: "Tadpole Slides", category: "kids", height: "Max 48\"", img: "https://images.unsplash.com/photo-1519999482648-25049ddd37b1?q=80&w=800", desc: "Gentle, colorful slides perfect for toddlers." }
+        ];
+
+        const faqs = [
+            { q: "What are the park operating hours?", a: "We are open daily from 10:00 AM to 6:00 PM. During peak summer season (June-August), we extend hours until 8:00 PM." },
+            { q: "Do you provide towels and lockers?", a: "Lockers are available for rent at the main entrance. We do not provide towels, so please remember to bring your own!" },
+            { q: "Can I bring my own food and drinks?", a: "Outside food and beverages are not allowed inside the park for hygiene reasons. We have multiple cafes and food stalls inside." }
+        ];
+
+        // --- Navigation Logic ---
+        function navigate(pageId) {
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            const mobileMenu = document.getElementById('mobile-menu');
+            if(!mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+            setTimeout(initScrollAnimations, 100);
+        }
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // --- Dark Mode Logic ---
+        const themeToggleBtns = [document.getElementById('theme-toggle'), document.getElementById('theme-toggle-mobile')];
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+        themeToggleBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                if (document.documentElement.classList.contains('dark')) {
+                    localStorage.theme = 'dark';
+                } else {
+                    localStorage.theme = 'light';
+                }
+            });
+        });
+
+        // --- Scroll Animations ---
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-md');
+                nav.classList.replace('h-20', 'h-16');
+            } else {
+                nav.classList.remove('shadow-md');
+                nav.classList.replace('h-16', 'h-20');
+            }
+        });
+
+        // --- Rendering ---
+        function renderRides(filter = 'all') {
+            const container = document.getElementById('rides-container');
+            container.innerHTML = '';
+            const filtered = filter === 'all' ? ridesData : ridesData.filter(r => r.category === filter);
+            filtered.forEach((ride, index) => {
+                const colorMap = { 'thrill': 'bg-red-500', 'family': 'bg-green-500', 'kids': 'bg-aqua-500' };
+                const delay = (index % 3) * 100;
+                container.innerHTML += `
+                    <div class="group rounded-3xl overflow-hidden glass-card cursor-pointer reveal active" style="animation-delay: ${delay}ms">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="${ride.img}" alt="${ride.name}" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute top-4 right-4 ${colorMap[ride.category]} text-white text-xs font-bold px-3 py-1 rounded-full capitalize">${ride.category}</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 group-hover:text-aqua-500 transition-colors">${ride.name}</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm mb-4">${ride.desc}</p>
+                            <div class="flex justify-between items-center text-sm font-medium">
+                                <span class="text-aqua-600 dark:text-aqua-400"><i class="ph ph-arrows-out-line-vertical mr-1"></i>${ride.height}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        document.querySelectorAll('.ride-filter').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.ride-filter').forEach(b => {
+                    b.classList.remove('active', 'border-aqua-500', 'text-aqua-600');
+                    b.classList.add('border-transparent');
+                });
+                e.target.classList.add('active', 'border-aqua-500', 'text-aqua-600');
+                e.target.classList.remove('border-transparent');
+                renderRides(e.target.dataset.filter);
+            });
+        });
+
+        function renderFAQs() {
+            const container = document.getElementById('faq-container');
+            faqs.forEach((faq, index) => {
+                container.innerHTML += `
+                    <div class="glass-card rounded-2xl overflow-hidden mb-4">
+                        <button class="faq-btn w-full px-6 py-4 text-left font-bold flex justify-between items-center hover:bg-aqua-50 dark:hover:bg-slate-800 transition-colors" onclick="toggleFaq(${index})">
+                            ${faq.q}
+                            <i class="ph ph-caret-down transform transition-transform" id="faq-icon-${index}"></i>
+                        </button>
+                        <div class="hidden px-6 py-4 text-slate-600 dark:text-slate-400 text-sm border-t border-slate-100 dark:border-slate-700 bg-white/30 dark:bg-slate-900/30" id="faq-answer-${index}">
+                            ${faq.a}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function toggleFaq(index) {
+            const answer = document.getElementById(`faq-answer-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+            if (answer.classList.contains('hidden')) {
+                answer.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                answer.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        // --- WhatsApp Booking Logic ---
+        let tickets = { adult: 1, child: 0 };
+        const prices = { adult: 300, child: 200 };
+        document.getElementById('visit-date').min = new Date().toISOString().split("T")[0];
+
+        function updateTickets(type, change) {
+            const newVal = tickets[type] + change;
+            if (newVal >= 0 && newVal <= 20) {
+                tickets[type] = newVal;
+                document.getElementById(`${type}-count`).innerText = tickets[type];
+                calculateTotal();
+            }
+        }
+
+        function calculateTotal() {
+            const total = (tickets.adult * prices.adult) + (tickets.child * prices.child);
+            document.getElementById('total-price').innerText = `$${total.toFixed(2)}`;
+        }
+
+        function handleBooking(e) {
+            e.preventDefault();
+            if (tickets.adult === 0 && tickets.child === 0) {
+                alert("Please select at least one ticket.");
+                return;
+            }
+
+            // Get form values
+            const date = document.getElementById('visit-date').value;
+            const name = document.getElementById('visitor-name').value;
+            const email = document.getElementById('visitor-email').value;
+            const phone = document.getElementById('visitor-phone').value;
+            const total = ((tickets.adult * prices.adult) + (tickets.child * prices.child)).toFixed(2);
+
+            // Construct WhatsApp Message
+            const message = `🌊 *AquaFun Park Booking Request* 🌊\n\n` +
+                            `*Name:* ${name}\n` +
+                            `*Date of Visit:* ${date}\n` +
+                            `*Tickets:* ${tickets.adult} Adult(s), ${tickets.child} Child(ren)\n` +
+                            `*Total Amount:* ${total}\n\n` +
+                            `*Contact Info:*\nEmail: ${email}\nPhone: ${phone}\n\n` +
+                            `Please confirm my booking!`;
+
+            // Encode and open WhatsApp
+            const encodedMessage = encodeURIComponent(message);
+            const waUrl = `https://wa.me/${PARK_WHATSAPP_NUMBER}?text=${encodedMessage}`;
+            
+            // Open in new tab
+            window.open(waUrl, '_blank');
+        }
+
+        // --- Ripple Effect ---
+        function createRipple(event) {
+            const button = event.currentTarget;
+            const circle = document.createElement("span");
+            const diameter = Math.max(button.clientWidth, button.clientHeight);
+            const radius = diameter / 2;
+            const rect = button.getBoundingClientRect();
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${event.clientX - rect.left - radius}px`;
+            circle.style.top = `${event.clientY - rect.top - radius}px`;
+            circle.classList.add("ripple");
+            const ripple = button.getElementsByClassName("ripple")[0];
+            if (ripple) { ripple.remove(); }
+            button.appendChild(circle);
+        }
+
+        document.querySelectorAll('.ripple-btn').forEach(btn => {
+            btn.addEventListener('click', createRipple);
+        });
+
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderRides();
+            renderFAQs();
+            initScrollAnimations();
+        });
+
+
+
+
+
+
+
+
+
+           function sendWhatsAppMessage(event) {
+    event.preventDefault();
+
+    // 1. Set the phone number (No '+' or spaces)
+    const phoneNumber = "918252860539";
+
+    // 2. Get the values from the form
+    const name = document.getElementById("contact-name").value;
+    const message = document.getElementById("contact-message").value;
+
+    // 3. Create your custom pre-filled message
+    // Format: I am [Name] and I have message for you [Message]
+    const preMessage = `I am ${name} and I have message for you: ${message}`;
+
+    // 4. Encode for URL and open WhatsApp
+    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(preMessage)}`;
+    
+    window.open(whatsappUrl, "_blank");
+
+    // 5. Optional: Clear the form
+    document.getElementById("contact-form").reset();
+}
+
+
+    </script>
 </body>
 </html>
