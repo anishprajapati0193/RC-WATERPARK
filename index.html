@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Spotlight Venue</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <h2>Spotlight Venue</h2>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#services">Services</a>
+      <a href="#booking">Book Now</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Your Private Theatre Experience 🎥</h1>
+    <p>Celebrate birthdays, dates & special moments</p>
+    <button onclick="scrollToBooking()">Book Now</button>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <h2>Our Services</h2>
+    <div class="cards">
+      <div class="card">🎂 Birthday Setup</div>
+      <div class="card">💑 Romantic Date</div>
+      <div class="card">🎬 Private Movie</div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section id="booking">
+    <h2>Book Your Slot</h2>
+    <form id="bookingForm">
+      <input type="text" placeholder="Your Name" required>
+      <input type="date" required>
+      <input type="time" required>
+      <button type="submit">Confirm Booking</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Spotlight Venue</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
